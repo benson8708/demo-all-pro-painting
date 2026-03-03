@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Pro Painting | Seattle's Painting Pros Since 2001</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1565c0;
+      --primary-dark: #0d47a1;
+      --primary-light: #1976d2;
+      --secondary: #43a047;
+      --secondary-dark: #388e3c;
+      --white: #ffffff;
+      --light: #f0f4ff;
+      --gray: #607d8b;
+      --dark: #1a2332;
+      --text: #37474f;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      color: var(--white); font-size: 1.3rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .nav-logo .pro { color: var(--secondary); }
+    .nav-cta {
+      background: var(--secondary); color: var(--white);
+      padding: 10px 22px; border-radius: 3px; font-weight: 700;
+      font-size: 0.88rem; text-decoration: none; transition: background 0.2s;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .nav-cta:hover { background: var(--secondary-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--dark) 0%, #0d2045 50%, #102a50 100%);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 100px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .geo-shape {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 500px; height: 500px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      border-radius: 50%; opacity: 0.15;
+    }
+    .geo-shape2 {
+      position: absolute; right: 60px; top: 20%;
+      width: 200px; height: 200px;
+      background: var(--secondary); border-radius: 50%; opacity: 0.08;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(67,160,71,0.15); border: 1px solid rgba(67,160,71,0.4);
+      color: var(--secondary); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 2px; margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      color: var(--white); font-weight: 700;
+      line-height: 1.05; margin-bottom: 24px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .hero h1 .accent-green { color: var(--secondary); }
+    .hero h1 .accent-blue { color: #64b5f6; }
+    .hero-sub {
+      font-size: clamp(0.97rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,0.72); margin-bottom: 40px;
+      line-height: 1.75; max-width: 550px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--secondary); color: var(--white);
+      padding: 18px 44px; font-size: 1.05rem; font-weight: 700;
+      border-radius: 3px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(67,160,71,0.4);
+      transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;
+      font-family: 'Oswald', sans-serif;
+    }
+    .hero-cta:hover { background: var(--secondary-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(67,160,71,0.5); }
+    .hero-proof {
+      display: flex; gap: clamp(20px, 4vw, 50px); flex-wrap: wrap; margin-top: 52px;
+    }
+    .proof-item { text-align: left; }
+    .proof-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--white); font-weight: 700;
+      display: block;
+    }
+    .proof-num .clr { color: var(--secondary); }
+    .proof-label { color: rgba(255,255,255,0.55); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    /* DIFFERENTIATOR BAR */
+    .diff-bar {
+      background: var(--primary); padding: 0 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .diff-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 20px 24px; color: var(--white);
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .diff-item:last-child { border-right: none; }
+    .diff-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .diff-text strong { display: block; font-size: 0.9rem; font-weight: 700; }
+    .diff-text span { font-size: 0.78rem; opacity: 0.7; }
+
+    /* SERVICES */
+    .services { background: var(--white); padding: clamp(60px, 8vw, 100px) 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--secondary); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      color: var(--dark); font-weight: 700; margin-bottom: 14px;
+      line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+    .section-head { margin-bottom: 48px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      border-radius: 4px; padding: 32px 26px;
+      background: var(--light);
+      border-left: 4px solid var(--primary);
+      transition: all 0.25s;
+    }
+    .service-card:hover { background: white; box-shadow: 0 8px 32px rgba(21,101,192,0.12); transform: translateY(-3px); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .service-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem; color: var(--dark); margin-bottom: 8px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .service-card p { color: var(--gray); font-size: 0.87rem; line-height: 1.65; }
+
+    /* GUARANTEE BAND */
+    .guarantee {
+      background: var(--dark); padding: 60px 5%;
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 40px; align-items: center;
+    }
+    .guarantee-left { text-align: center; }
+    .guarantee-seal {
+      width: 140px; height: 140px;
+      background: var(--secondary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; margin: 0 auto;
+      box-shadow: 0 0 0 8px rgba(67,160,71,0.2);
+    }
+    .guarantee-seal span:first-child { font-size: 2.5rem; }
+    .guarantee-seal span:last-child {
+      font-family: 'Oswald', sans-serif; font-size: 0.85rem;
+      color: var(--white); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+    }
+    .guarantee-right h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      color: var(--white); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;
+    }
+    .guarantee-right h3 span { color: var(--secondary); }
+    .guarantee-right p { color: rgba(255,255,255,0.72); font-size: 1rem; line-height: 1.75; }
+    .guarantee-points { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .gp {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85); padding: 8px 16px;
+      border-radius: 3px; font-size: 0.85rem; font-weight: 600;
+    }
+    .gp::before { content: '✓ '; color: var(--secondary); }
+
+    /* ABOUT */
+    .about { background: var(--light); padding: clamp(60px, 8vw, 100px) 5%; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(30px, 5vw, 70px); align-items: start;
+    }
+    .usp-cards { margin-top: 28px; display: grid; gap: 16px; }
+    .usp-card {
+      background: var(--white); border-radius: 4px; padding: 20px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(21,101,192,0.07);
+      border-left: 4px solid var(--secondary);
+    }
+    .usp-card-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .usp-card strong { display: block; color: var(--dark); font-size: 0.93rem; margin-bottom: 4px; font-weight: 700; }
+    .usp-card span { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+    .crew-highlight {
+      background: var(--primary); color: var(--white);
+      border-radius: 4px; padding: 36px; margin-top: 0;
+    }
+    .crew-highlight h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 16px; color: var(--white);
+    }
+    .crew-highlight h3 span { color: #a5d6a7; }
+    .crew-highlight p { font-size: 0.95rem; line-height: 1.8; opacity: 0.88; margin-bottom: 20px; }
+    .crew-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cs {
+      background: rgba(255,255,255,0.1); border-radius: 3px;
+      padding: 16px; text-align: center;
+    }
+    .cs-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem; font-weight: 700; color: #a5d6a7; display: block;
+    }
+    .cs-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+
+    /* CONTACT */
+    .contact { background: var(--white); padding: clamp(60px, 8vw, 100px) 5%; }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(30px, 5vw, 70px); margin-top: 48px;
+    }
+    .contact-left {}
+    .contact-left h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem; font-weight: 700; text-transform: uppercase;
+      color: var(--dark); margin-bottom: 22px; letter-spacing: 0.5px;
+    }
+    .cdetail {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid #eceff1;
+    }
+    .cdetail:last-child { border-bottom: none; }
+    .cdi { font-size: 1.3rem; }
+    .cdetail strong { display: block; font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+    .cdetail span { font-size: 1rem; font-weight: 700; color: var(--dark); }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      background: var(--light); border: 2px solid #dce4ef;
+      color: var(--dark); padding: 13px 16px; border-radius: 3px;
+      font-family: 'Inter', sans-serif; font-size: 0.93rem; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus { outline: none; border-color: var(--primary); background: var(--white); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      background: var(--primary); color: var(--white);
+      border: none; padding: 16px; font-size: 1rem; font-weight: 700;
+      border-radius: 3px; cursor: pointer; transition: all 0.2s;
+      font-family: 'Oswald', sans-serif; text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .form-submit:hover { background: var(--primary-dark); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 28px 5%;
+      font-size: 0.85rem; line-height: 1.9;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 768px) {
+      .about-inner, .contact-inner, .guarantee { grid-template-columns: 1fr; }
+      .form-row3 { grid-template-columns: 1fr; }
+      .diff-bar { grid-template-columns: 1fr 1fr; }
+      .geo-shape, .geo-shape2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">All <span class="pro">Pro</span> Painting</div>
+    <a href="#contact" class="nav-cta">Get a Free Quote</a>
+  </nav>
+
+  <section class="hero">
+    <div class="geo-shape"></div>
+    <div class="geo-shape2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Seattle, WA &nbsp;·&nbsp; Serving Since 2001</div>
+      <h1>Seattle's <span class="accent-green">Painting Pros</span><br>Since <span class="accent-blue">2001.</span><br>Our Crew.<br>Our Guarantee.<br>No Subs.</h1>
+      <p class="hero-sub">Every employee is our employee. No subcontractors, no exceptions. Licensed, bonded, and carrying $1M in liability insurance. 25 years of Seattle craftsmanship you can count on.</p>
+      <a href="#contact" class="hero-cta">Get a Free Quote</a>
+      <div class="hero-proof">
+        <div class="proof-item">
+          <span class="proof-num">25<span class="clr">+</span></span>
+          <span class="proof-label">Years in Seattle</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num">0</span>
+          <span class="proof-label">Subcontractors</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num">$1<span class="clr">M</span></span>
+          <span class="proof-label">Liability Coverage</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num">100<span class="clr">%</span></span>
+          <span class="proof-label">Our Own Crew</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="diff-bar">
+    <div class="diff-item">
+      <span class="diff-icon">👷</span>
+      <div class="diff-text"><strong>Zero Subcontractors</strong><span>Only our vetted, trained employees</span></div>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">🛡️</span>
+      <div class="diff-text"><strong>Licensed + Bonded</strong><span>$1M liability insurance</span></div>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">📅</span>
+      <div class="diff-text"><strong>Since 2001</strong><span>25 years serving Seattle</span></div>
+    </div>
+    <div class="diff-item">
+      <span class="diff-icon">🆓</span>
+      <div class="diff-text"><strong>Free Quotes</strong><span>Honest pricing, no surprises</span></div>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="section-head">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Full-Service Painting<br>for Seattle Homes &amp; Businesses</h2>
+      <p class="section-sub">From residential touch-ups to full commercial repaints, All Pro's in-house crew handles every scope of work with the same precision and accountability.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Interior Painting</h3>
+        <p>Meticulous interior painting with full prep, clean lines, and premium finishes built for Pacific Northwest homes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌧️</div>
+        <h3>Exterior Painting</h3>
+        <p>Seattle's climate is tough on exteriors. We paint with weather-resistant coatings that hold up against rain and cold.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏡</div>
+        <h3>Residential</h3>
+        <p>Single-family homes, condos, townhomes. We treat every residence with the same care we'd give our own.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Commercial</h3>
+        <p>Office buildings, retail spaces, and commercial properties. Minimal disruption, professional results.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Deck &amp; Fence</h3>
+        <p>Protect and revive your outdoor wood with expert staining, painting, and sealing built for Seattle weather.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="guarantee">
+    <div class="guarantee-left">
+      <div class="guarantee-seal">
+        <span>🛡️</span>
+        <span>Guaranteed</span>
+      </div>
+    </div>
+    <div class="guarantee-right">
+      <h3>The All Pro <span>Guarantee</span></h3>
+      <p>When you hire All Pro Painting, you're not getting a crew assembled from a phone directory. You're getting employees who trained with us, work for us, and take pride in the All Pro name. That accountability is what separates us from every other painting company in Seattle.</p>
+      <div class="guarantee-points">
+        <span class="gp">Zero Subcontractors</span>
+        <span class="gp">Licensed &amp; Bonded</span>
+        <span class="gp">$1M Liability Insurance</span>
+        <span class="gp">25 Years Local Experience</span>
+        <span class="gp">Satisfaction Guaranteed</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="section-label">Why All Pro</div>
+        <h2 class="section-title">Seattle's Most<br>Accountable Crew</h2>
+        <p class="section-sub">We've been in Seattle since 2001 because we built a simple reputation: we send our own people, and our own people do excellent work. No bait-and-switch. No strangers on your property.</p>
+        <div class="usp-cards">
+          <div class="usp-card">
+            <span class="usp-card-icon">🗓️</span>
+            <div>
+              <strong>Serving Seattle Since 2001 (25 Years)</strong>
+              <span>Two and a half decades of relationships with Seattle homeowners and contractors</span>
+            </div>
+          </div>
+          <div class="usp-card">
+            <span class="usp-card-icon">👷</span>
+            <div>
+              <strong>Zero Subcontractors, Ever</strong>
+              <span>Every painter on your job is a full-time All Pro employee. Period.</span>
+            </div>
+          </div>
+          <div class="usp-card">
+            <span class="usp-card-icon">📜</span>
+            <div>
+              <strong>Licensed + Bonded + $1M Insured</strong>
+              <span>Complete coverage means zero liability for you as the homeowner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="crew-highlight">
+          <h3>Our Crew. <span>Your Home.</span></h3>
+          <p>Most painting companies send whoever is available. All Pro sends people we trust — employees we've hired, trained, and worked alongside for years. That's the only way we know how to do it.</p>
+          <p>When you call All Pro, you'll talk to us directly. When we show up, it'll be our team. And when the job is done, it'll be our name on that work — and we stand behind every inch of it.</p>
+          <div class="crew-stats">
+            <div class="cs"><span class="cs-num">25+</span><span class="cs-lbl">Years Serving Seattle</span></div>
+            <div class="cs"><span class="cs-num">0</span><span class="cs-lbl">Subcontractors</span></div>
+            <div class="cs"><span class="cs-num">$1M</span><span class="cs-lbl">Liability Coverage</span></div>
+            <div class="cs"><span class="cs-num">100%</span><span class="cs-lbl">In-House Crew</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-head">
+      <div class="section-label">Free Quote</div>
+      <h2 class="section-title">Get Your Free Quote Today</h2>
+      <p class="section-sub">We'll visit your property, assess the scope, and give you a detailed, honest quote. No pressure, no obligation.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-left">
+        <h3>All Pro Painting</h3>
+        <div class="cdetail">
+          <span class="cdi">📞</span>
+          <div><strong>Phone</strong><span>(206) 555-0175</span></div>
+        </div>
+        <div class="cdetail">
+          <span class="cdi">📍</span>
+          <div><strong>Location</strong><span>Seattle, WA</span></div>
+        </div>
+        <div class="cdetail">
+          <span class="cdi">🗺️</span>
+          <div><strong>Service Area</strong><span>Seattle &amp; Greater Puget Sound</span></div>
+        </div>
+        <div class="cdetail">
+          <span class="cdi">🕐</span>
+          <div><strong>Hours</strong><span>Mon–Sat: 7:00 AM – 6:00 PM</span></div>
+        </div>
+        <div class="cdetail">
+          <span class="cdi">📋</span>
+          <div><strong>Credentials</strong><span>Licensed + Bonded + $1M Insured</span></div>
+        </div>
+        <div class="cdetail">
+          <span class="cdi">👷</span>
+          <div><strong>Crew Policy</strong><span>100% In-House, Zero Subcontractors</span></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row3">
+          <input type="text" placeholder="Your Name" />
+          <input type="tel" placeholder="Phone Number" />
+        </div>
+        <input type="email" placeholder="Email Address" />
+        <input type="text" placeholder="Property Address / Neighborhood" />
+        <select>
+          <option value="" disabled selected>Type of Project</option>
+          <option>Interior Painting</option>
+          <option>Exterior Painting</option>
+          <option>Residential</option>
+          <option>Commercial</option>
+          <option>Deck &amp; Fence</option>
+          <option>Multiple / Not Sure</option>
+        </select>
+        <textarea placeholder="Tell us about your project. Scope, timeline, any specific requirements..."></textarea>
+        <button type="submit" class="form-submit">Get a Free Quote →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <strong>All Pro Painting</strong><br>
+    Seattle's Painting Pros Since 2001 &nbsp;|&nbsp; Licensed + Bonded + $1M Insured<br>
+    Zero Subcontractors &nbsp;|&nbsp; 100% In-House Crew &nbsp;|&nbsp; Serving the Greater Seattle Area<br><br>
+    <span style="opacity:0.4;font-size:0.8rem;">© 2024 All Pro Painting. All rights reserved. This is a demo site.</span>
+  </footer>
+
+</body>
+</html>
